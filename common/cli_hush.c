@@ -969,6 +969,7 @@ static inline void setup_prompt_string(int promptmode, char **prompt_str)
 #endif
 
 #ifdef __U_BOOT__
+extern char *cpp_prompt_str(const char *s);
 static int uboot_cli_readline(struct in_str *i)
 {
 	char *prompt;
@@ -978,6 +979,7 @@ static int uboot_cli_readline(struct in_str *i)
 		prompt = CONFIG_SYS_PROMPT;
 	else
 		prompt = CONFIG_SYS_PROMPT_HUSH_PS2;
+	prompt = cpp_prompt_str(prompt);
 
 #ifdef CONFIG_CMDLINE_PS_SUPPORT
 	if (i->promptmode == 1)
