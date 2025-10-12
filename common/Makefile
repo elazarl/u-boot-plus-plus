@@ -17,8 +17,9 @@ obj-$(CONFIG_BUTTON_CMD) += button_cmd.o
 obj-y += version.o
 obj-y += cli_cpp.o
 
+LIBCXX := -I ~/opensource/LLVM-21.1.3-Linux-ARM64/include/aarch64-unknown-linux-gnu/c++/v1 -I ~/opensource/LLVM-21.1.3-Linux-ARM64/include/c++/v1
 %.o: %.cc
-	$(CROSS_COMPILE)c++ $(CFLAGS) -c -o $@ $<
+	$(CROSS_COMPILE)c++ $(CFLAGS) $(LIBCXX) -c -o $@ $<
 
 # # boards
 obj-y += board_f.o
