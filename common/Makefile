@@ -18,9 +18,9 @@ obj-y += version.o
 obj-y += cli_cpp.o
 
 EMBED := -fno-exceptions -fno-rtti
-LIBCXX := -I ~/opensource/LLVM-21.1.3-Linux-ARM64/include/aarch64-unknown-linux-gnu/c++/v1 -I ~/opensource/LLVM-21.1.3-Linux-ARM64/include/c++/v1
+ETL := -DETL_NO_STL -I ~/opensource/etl-20.43.4/include
 %.o: %.cc
-	$(CROSS_COMPILE)c++ $(CFLAGS) $(LIBCXX) -c -o $@ $<
+	$(CROSS_COMPILE)c++ $(CFLAGS) $(ETL) -c -o $@ $<
 
 # # boards
 obj-y += board_f.o
