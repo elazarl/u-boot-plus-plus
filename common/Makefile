@@ -18,9 +18,11 @@ obj-y += version.o
 obj-y += cli_cpp.o
 
 EMBED := -fno-exceptions -fno-rtti
-ETL := -DETL_NO_STL -I ~/opensource/etl-20.43.4/include
+UBOOTFLAGS := -isystem /usr/lib/gcc/aarch64-linux-gnu/12/include -Iinclude -I./lib/mbedtls/port -I./lib/mbedtls/external/mbedtls -I./lib/mbedtls/external/mbedtls/include  -I./arch/arm/include -include ./include/linux/kconfig.h
+LIBCFLAGS := -I ~/opensource/libc/include -I /home/elazarl/opensource/libc/arch/aarch64/include
+ETL := -DETL_NO_STL -nostdinc $(LIBCFLAGS) -I ~/opensource/etl-20.43.4/include
 %.o: %.cc
-	$(CROSS_COMPILE)c++ $(CFLAGS) $(ETL) -c -o $@ $<
+	$(CROSS_COMPILE)c++ $(CFLAGS) $(ETL) $(EMBED) -c -o $@ $<
 
 # # boards
 obj-y += board_f.o
