@@ -1,4 +1,25 @@
- # SPDX-License-Identifier: GPL-2.0+
+***THIS IS EXPERIMENTAL EXPOSITIONAL FORK!***
+
+Please do not use for anything other than quenching your thirst of knowledge.
+
+This is the companion to Core-C++ presentation discussing the challenges of
+integrating C++ to u-boot.
+
+         (__)
+         (oo)
+  /-------\/
+ / |     ||
+*  ||----||
+   ~~    ~~
+   COW SAYS:
+   _________________
+  /  EXPERIMENTAL!  \
+ /___________________\
+      ||  ||
+      ||  ||
+      ||  ||
+
+# SPDX-License-Identifier: GPL-2.0+
 #
 # (C) Copyright 2000 - 2013
 # Wolfgang Denk, DENX Software Engineering, wd@denx.de.
